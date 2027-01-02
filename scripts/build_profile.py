@@ -35,7 +35,7 @@ CONFIG = {
         "Image forensics and similarity search",
         "Phishing analysis and study planners",
     ],
-    "interests": ["[Add interest 1]", "[Add interest 2]", "[Add interest 3]"],
+    "interests": ["Hackathons", "Research", "Sketching"],
     "main_field": "Software Engineering",
     "stack_override": [],
     "project_repos": ["Threatlens", "PIXELTRACE", "campusquery", "BookFlow", "Wooddyyy"],
@@ -235,6 +235,7 @@ def svg_start(
     .mono{{font-family:JetBrains, monospace;letter-spacing:1px}} .edge{{stroke:url(#edge);stroke-width:2;fill:{THEME['background']}}}
     .glow{{animation:breathe 7s ease-in-out infinite alternate}} .drift{{animation:drift 18s linear infinite}}
     .marquee{{animation:marquee 20s linear infinite}}
+    .orbit-motion{{display:inline}}
     .interest-dot{{opacity:1;animation:cycle 9s ease-in-out infinite}}
     .swing{{transform-box:fill-box;transform-origin:top center;animation:swing 6s ease-in-out infinite}}
     .pulse{{stroke-dasharray:12 20;animation:pulse 2.4s linear infinite}}
@@ -246,7 +247,7 @@ def svg_start(
     @keyframes swing{{0%,100%{{transform:rotate(-2deg)}}50%{{transform:rotate(2deg)}}}}
     @keyframes pulse{{to{{stroke-dashoffset:-64}}}}
     @keyframes spark{{to{{opacity:.3}}}}
-    @media(prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;scroll-behavior:auto!important}}}}
+    @media(prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;scroll-behavior:auto!important}} .orbit-motion{{display:none}}}}
   </style>
   <clipPath id="portraitClip" clipPathUnits="objectBoundingBox"><rect x="0" y="0" width="1" height="1" rx=".08"/></clipPath>
   <clipPath id="stripClip" clipPathUnits="userSpaceOnUse"><rect x="205" y="385" width="741" height="62" rx="12"/></clipPath>
@@ -438,9 +439,21 @@ def create_panels(
     stack += rounded_card(403, 269, 194, 82, 40)
     stack += text(429, 303, "SOFTWARE", 23, TEXT_COLOR, "mono")
     stack += text(435, 332, "ENGINEERING", 20, PRIMARY, "mono")
-    placements = [(483, 238), (483, 350), (672, 214), (293, 350), (773, 293), (193, 293)]
-    for language, (x, y) in zip(logo_languages, placements):
-        stack += icon(language, x, y, 34, icon_paths)
+    orbit_specs = [
+        (483, 225, 18, "M 0 0 A 125 68 0 1 1 0 136 A 125 68 0 1 1 0 0"),
+        (483, 225, 18, "M 0 0 A 125 68 0 1 1 0 136 A 125 68 0 1 1 0 0"),
+        (688, 293, 28, "M 0 0 A 205 112 0 1 1 -410 0 A 205 112 0 1 1 0 0"),
+        (688, 293, 28, "M 0 0 A 205 112 0 1 1 -410 0 A 205 112 0 1 1 0 0"),
+        (773, 293, 40, "M 0 0 A 290 160 0 1 1 -580 0 A 290 160 0 1 1 0 0"),
+        (773, 293, 40, "M 0 0 A 290 160 0 1 1 -580 0 A 290 160 0 1 1 0 0"),
+    ]
+    for index, (language, (x, y, duration, path)) in enumerate(zip(logo_languages, orbit_specs)):
+        phase = -duration // 2 if index % 2 else 0
+        stack += (
+            f'<g transform="translate({x} {y})">{icon(language, 0, 0, 34, icon_paths)}'
+            f'<animateMotion class="orbit-motion" dur="{duration}s" begin="{phase}s" '
+            f'repeatCount="indefinite" rotate="0" path="{path}"/></g>'
+        )
     stack += text(56, 489, "API-REPORTED PRIMARY LANGUAGES", 22, MUTED, "mono")
     groups = {
         "Languages": [lang for lang in languages if lang in ("C", "JavaScript", "Python", "TypeScript")],
