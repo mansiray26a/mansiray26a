@@ -27,7 +27,7 @@ CONFIG = {
     "username": "mansiray26a",
     "role": "Software Engineer",
     "location": "",
-    "pitch": "[Add your one-line pitch]",
+    "pitch": "Software engineer building practical web products, security tools, and digital-forensics apps.",
     "roles": ["Software Engineer"],
     "build_items": [
         "Campus Q&A for college communities",
@@ -35,7 +35,7 @@ CONFIG = {
         "Image forensics and similarity search",
         "Phishing analysis and study planners",
     ],
-    "interests": ["Hackathons", "Research", "Sketching"],
+    "interests": ["Hackathon building", "Research & exploration", "Sketching ideas"],
     "main_field": "Software Engineering",
     "stack_override": [],
     "project_repos": ["Threatlens", "PIXELTRACE", "campusquery", "BookFlow", "Wooddyyy"],
@@ -493,39 +493,43 @@ def create_panels(
 
     dashboard = svg_start(
         "ID card and dated GitHub metrics",
-        "An animated portrait ID card beside dated public GitHub repository metrics.",
-        460,
+        "Four dated public GitHub metrics above a full-width animated portrait ID card.",
+        600,
         font_space,
         font_mono,
     )
     dashboard += text(54, 70, "04 — VERIFIED SNAPSHOT", 24, PRIMARY, "mono")
     dashboard += text(54, 122, "By the numbers", 51, TEXT_COLOR, "head")
-    dashboard += f'<line x1="232" y1="139" x2="232" y2="164" stroke="{LINE}" stroke-width="3"/>'
-    dashboard += f'<line x1="302" y1="139" x2="302" y2="164" stroke="{LINE}" stroke-width="3"/>'
-    dashboard += f'<g class="swing"><rect x="55" y="162" width="424" height="264" rx="22" fill="{SURFACE}" stroke="url(#edge)" stroke-width="2"/>'
-    dashboard += f'<rect x="72" y="180" width="160" height="205" rx="15" fill="{RAISED}"/>'
-    dashboard += (
-        f'<image href="data:image/png;base64,{portrait}" x="72" y="180" width="160" height="205" '
-        'preserveAspectRatio="xMidYMid meet" clip-path="url(#portraitClip)"/>'
-    )
-    dashboard += text(254, 228, CONFIG["name"], 29, TEXT_COLOR, "head")
-    dashboard += text(254, 270, CONFIG["role"], 22, PRIMARY, "body")
-    dashboard += text(254, 316, f"@{CONFIG['username']}", 18, MUTED, "mono")
-    dashboard += text(254, 355, "PROFILE ID", 18, SECONDARY, "mono")
-    dashboard += "</g>"
     metrics = [
-        (520, 160, str(profile.get("public_repos", len(repos))), "PUBLIC REPOSITORIES"),
-        (748, 160, str(total_stars), "PUBLIC STARS"),
-        (520, 286, str(language_total), "PRIMARY LANGUAGES"),
+        (55, 150, str(profile.get("public_repos", len(repos))), "PUBLIC REPOSITORIES"),
+        (520, 150, str(total_stars), "PUBLIC STARS"),
+        (55, 265, str(language_total), "PRIMARY LANGUAGES"),
+        (520, 265, read_date, "API READ DATE"),
     ]
     for x, y, value, label in metrics:
-        dashboard += rounded_card(x, y, 205, 104)
-        dashboard += text(x + 22, y + 51, value, 44, PRIMARY, "head")
-        dashboard += text(x + 22, y + 82, label, 15, MUTED, "mono")
-    dashboard += rounded_card(748, 286, 205, 104)
-    dashboard += text(770, 330, read_date, 21, TEXT_COLOR, "mono")
-    dashboard += text(770, 360, "API READ DATE", 15, MUTED, "mono")
-    dashboard += text(520, 425, "Source: GitHub public API", 17, MUTED, "mono")
+        dashboard += rounded_card(x, y, 425, 94)
+        value_size = 34 if label == "API READ DATE" else 43
+        dashboard += text(x + 23, y + 47, value, value_size, PRIMARY, "head")
+        dashboard += text(x + 23, y + 76, label, 24, MUTED, "mono")
+    dashboard += text(55, 389, "Source: GitHub public API", 22, MUTED, "mono")
+    dashboard += f'<line x1="365" y1="389" x2="365" y2="415" stroke="{LINE}" stroke-width="3"/>'
+    dashboard += f'<line x1="635" y1="389" x2="635" y2="415" stroke="{LINE}" stroke-width="3"/>'
+    dashboard += (
+        f'<g class="swing"><rect x="55" y="415" width="890" height="150" rx="22" '
+        'fill="' + SURFACE + '" stroke="url(#edge)" stroke-width="2"/>'
+    )
+    dashboard += f'<rect x="76" y="430" width="150" height="120" rx="14" fill="{RAISED}"/>'
+    dashboard += (
+        f'<image href="data:image/png;base64,{portrait}" x="76" y="430" width="150" height="120" '
+        'preserveAspectRatio="xMidYMid meet" clip-path="url(#portraitClip)"/>'
+    )
+    dashboard += text(254, 466, CONFIG["name"], 36, TEXT_COLOR, "head")
+    dashboard += text(254, 504, CONFIG["role"], 28, PRIMARY, "body")
+    dashboard += text(254, 538, f"@{CONFIG['username']}", 22, MUTED, "mono")
+    dashboard += f'<line x1="705" y1="437" x2="705" y2="543" stroke="{LINE}" stroke-width="2"/>'
+    dashboard += text(745, 481, "SOFTWARE", 23, SECONDARY, "mono")
+    dashboard += text(745, 515, "ENGINEER", 23, PRIMARY, "mono")
+    dashboard += "</g>"
     output["id-dashboard.svg"] = dashboard + svg_end()
 
     build = svg_start(
