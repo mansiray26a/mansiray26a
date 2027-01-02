@@ -30,12 +30,12 @@ CONFIG = {
     "pitch": "Software engineer building practical web products, security tools, and digital-forensics apps.",
     "roles": ["Software Engineer"],
     "build_items": [
-        "Campus Q&A for college communities",
-        "College library management tools",
-        "Image forensics and similarity search",
-        "Phishing analysis and study planners",
+        "Campus Q&A platforms",
+        "College library tools",
+        "Image forensics and similarity",
+        "Phishing and study apps",
     ],
-    "interests": ["Hackathon building", "Research & exploration", "Sketching ideas"],
+    "interests": ["Hackathons", "Research", "Sketching"],
     "main_field": "Software Engineering",
     "stack_override": [],
     "project_repos": ["Threatlens", "PIXELTRACE", "campusquery", "BookFlow", "Wooddyyy"],
@@ -224,6 +224,7 @@ def svg_start(
 <desc id="desc">{xml_text(description)}</desc>
 <defs>
   <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{THEME['primary']}"/><stop offset="1" stop-color="{THEME['secondary']}"/></linearGradient>
+  <linearGradient id="stripFadeGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="black"/><stop offset=".08" stop-color="white"/><stop offset=".92" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
   <radialGradient id="blueglow"><stop stop-color="{THEME['primary']}" stop-opacity=".13"/><stop offset="1" stop-color="{THEME['primary']}" stop-opacity="0"/></radialGradient>
   <radialGradient id="skyglow"><stop stop-color="{THEME['secondary']}" stop-opacity=".12"/><stop offset="1" stop-color="{THEME['secondary']}" stop-opacity="0"/></radialGradient>
   <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="{THEME['line']}" stroke-opacity=".22" stroke-width="1"/></pattern>
@@ -251,6 +252,7 @@ def svg_start(
   </style>
   <clipPath id="portraitClip" clipPathUnits="objectBoundingBox"><rect x="0" y="0" width="1" height="1" rx=".08"/></clipPath>
   <clipPath id="stripClip" clipPathUnits="userSpaceOnUse"><rect x="205" y="385" width="741" height="62" rx="12"/></clipPath>
+  <mask id="stripFade" maskUnits="userSpaceOnUse" x="205" y="385" width="741" height="62"><rect x="205" y="385" width="741" height="62" fill="url(#stripFadeGradient)"/></mask>
 </defs>
 <rect x="1" y="1" width="998" height="{height - 2}" rx="18" class="edge"/>
 <rect x="4" y="4" width="992" height="{height - 8}" rx="15" class="bg"/>
@@ -396,7 +398,7 @@ def create_panels(
     for index, item in enumerate(CONFIG["build_items"][:4]):
         y = 198 + index * 56
         about += text(58, y, f"{index + 1:02d}", 25, SECONDARY, "mono")
-        about += text(114, y, item, 28, TEXT_COLOR, "body")
+        about += text(114, y, item, 30, TEXT_COLOR, "body")
     about += rounded_card(625, 103, 322, 267, 24)
     about += text(657, 146, "INTERESTS", 23, PRIMARY, "mono")
     for index, item in enumerate(CONFIG["interests"][:3]):
@@ -405,9 +407,9 @@ def create_panels(
             f'<circle cx="666" cy="{y - 10}" r="5" fill="{SECONDARY}" '
             f'class="interest-dot" style="animation-delay:{-index * 3}s"/>'
         )
-        about += text(688, y, item, 31, TEXT_COLOR, "body")
+        about += text(688, y, item, 29, TEXT_COLOR, "body")
     about += text(55, 425, "KEYWORDS", 20, MUTED, "mono")
-    about += '<g clip-path="url(#stripClip)"><g class="marquee" transform="translate(205 425)">'
+    about += '<g clip-path="url(#stripClip)" mask="url(#stripFade)"><g class="marquee" transform="translate(205 425)">'
     keywords = ["SOFTWARE", "ENGINEERING", "CLEAN CODE", "OPEN SOURCE"]
     for repeat in range(2):
         for index, keyword in enumerate(keywords):
