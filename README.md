@@ -6,7 +6,7 @@
 
 ## About
 
-![What I build and my interests; editable starter content](assets/about-life.svg?v=20270102074741)
+![What I build and my interests; editable starter content](assets/about-life.svg?v=20270102132213)
 
 ## Stack
 
