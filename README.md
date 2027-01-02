@@ -1,20 +1,20 @@
 # Mansi Ray
 
-![Introduction — Mansi Ray, Software Engineer](assets/hero.svg?v=20270102074741)
+![Introduction — Mansi Ray, Software Engineer](assets/hero.svg?v=20270102085958)
 
 [About](#about) · [Stack](#stack) · [ID](#by-the-numbers) · [Projects](#projects) · [Build log](#build-log) · [Workflow](#workflow) · [Activity](#activity) · [Connect](#connect)
 
 ## About
 
-![What I build and my interests; editable starter content](assets/about-life.svg?v=20270102132213)
+![What I build and my interests; editable starter content](assets/about-life.svg?v=20270102085958)
 
 ## Stack
 
-![Software engineering orbit and repository languages observed from the GitHub API](assets/stack.svg?v=20270102074741)
+![Software engineering orbit and repository languages observed from the GitHub API](assets/stack.svg?v=20270102085958)
 
 ## By the numbers
 
-![Mansi Ray profile card and dated GitHub API metrics](assets/id-dashboard.svg?v=20270102074741)
+![Mansi Ray profile card and dated GitHub API metrics](assets/id-dashboard.svg?v=20270102085958)
 
 _GitHub API data read on 2027-01-02 (UTC date)._
 
@@ -34,7 +34,7 @@ _Project summaries reflect the selected repositories' public READMEs; repository
 
 ## Build log
 
-![Six most recently active public repositories and primary language chart](assets/build-log.svg?v=20270102074741)
+![Six most recently active public repositories and primary language chart](assets/build-log.svg?v=20270102085958)
 
 Repository links (primary language and pushed date read from the GitHub API on 2027-01-02):
 
@@ -47,11 +47,11 @@ Repository links (primary language and pushed date read from the GitHub API on 2
 
 ## Workflow
 
-![Software engineering workflow from plan to shipped product](assets/workflow.svg?v=20270102074741)
+![Software engineering workflow from plan to shipped product](assets/workflow.svg?v=20270102085958)
 
 ## Activity
 
-![GitHub activity section](assets/activity.svg?v=20270102074741)
+![GitHub activity section](assets/activity.svg?v=20270102085958)
 
 [![GitHub streak stats](https://streak-stats.demolab.com?user=mansiray26a&theme=default&background=fff7fa&border=d94678&ring=e11d48&fire=e11d48&currStreakLabel=3a1522&sideLabels=845c6b&dates=845c6b)](https://github.com/mansiray26a)
 
@@ -59,7 +59,7 @@ Repository links (primary language and pushed date read from the GitHub API on 2
 
 ## Connect
 
-![Let's build something — contact panel](assets/connect.svg?v=20270102074741)
+![Let's build something — contact panel](assets/connect.svg?v=20270102085958)
 
 [GitHub: @mansiray26a](https://github.com/mansiray26a)
 

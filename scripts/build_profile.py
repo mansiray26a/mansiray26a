@@ -18,7 +18,7 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
-from PIL import Image
+from PIL import Image, ImageFont
 
 
 # Edit this block, then run: python scripts/build_profile.py
@@ -285,6 +285,22 @@ def text(
     )
 
 
+def wrap_text(value: str, font_path: Path, font_size: int, max_width: float) -> list[str]:
+    font = ImageFont.truetype(str(font_path), font_size)
+    lines: list[str] = []
+    current = ""
+    for word in value.split():
+        candidate = f"{current} {word}".strip()
+        if current and font.getlength(candidate) > max_width:
+            lines.append(current)
+            current = word
+        else:
+            current = candidate
+    if current:
+        lines.append(current)
+    return lines
+
+
 def rounded_card(x: int, y: int, width: int, height: int, radius: int = 18) -> str:
     return (
         f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" '
@@ -354,10 +370,14 @@ def create_panels(
             f"{(index + 1) * 100 // len(roles)}%,100%{{opacity:0}}}}"
             for index in range(len(roles))
         )
+    pitch_size = 22
+    pitch_lines = wrap_text(CONFIG["pitch"], fonts[0], pitch_size, 555)
+    extra_pitch_lines = max(0, len(pitch_lines) - 2)
+    chip_y = 413 + extra_pitch_lines * 27
     hero = svg_start(
         "Introduction",
         f"{CONFIG['name']}, {CONFIG['role']}. {CONFIG['pitch']}",
-        470,
+        470 + extra_pitch_lines * 27,
         font_space,
         font_mono,
     )
@@ -373,11 +393,12 @@ def create_panels(
     dot_x = min(535, 65 + len(last) * last_size * 0.57)
     hero += f'<circle cx="{dot_x}" cy="246" r="9" fill="{SECONDARY}"/>'
     hero += f'<text x="66" y="326" class="body ink" font-size="35">{role_spans}</text>'
-    hero += text(66, 371, CONFIG["pitch"], 27, MUTED, "body")
-    hero += rounded_card(64, 393, 265, 44, 20)
-    hero += text(83, 424, CONFIG["role"], 21, TEXT_COLOR, "mono")
-    hero += rounded_card(344, 393, 270, 44, 20)
-    hero += text(363, 424, f"@{CONFIG['username']}{location}", 23, TEXT_COLOR, "mono")
+    for index, line in enumerate(pitch_lines):
+        hero += text(66, 358 + index * 27, line, pitch_size, MUTED, "body")
+    hero += rounded_card(64, chip_y, 265, 44, 20)
+    hero += text(83, chip_y + 31, CONFIG["role"], 21, TEXT_COLOR, "mono")
+    hero += rounded_card(344, chip_y, 270, 44, 20)
+    hero += text(363, chip_y + 31, f"@{CONFIG['username']}{location}", 23, TEXT_COLOR, "mono")
     hero += (
         f'<g transform="translate(646 42)"><image href="data:image/png;base64,{portrait}" '
         'x="0" y="0" width="330" height="370" preserveAspectRatio="xMidYMid meet" '
